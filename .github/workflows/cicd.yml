@@ -23,7 +23,7 @@ jobs:
 
       - name: Validate required files
         run: |
-          for f in index.html products.html cart.html style.css script.js business-logic.js; do
+          for f in index.html products.html cart.html style.css script.js business-logic.js tests/shopping.test.js package.json; do
             if [ ! -f "$f" ]; then
               echo "Missing file: $f"
               exit 1
@@ -35,6 +35,10 @@ jobs:
         run: |
           node --check script.js
           node --check business-logic.js
+          node --check tests/shopping.test.js
+
+      - name: Run automated tests
+        run: npm test
 
       - name: Prepare website artifact
         run: |

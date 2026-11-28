@@ -1,0 +1,8 @@
+{
+  "name": "greenbasket-shopping-portal",
+  "version": "1.0.0",
+  "description": "GreenBasket online grocery shopping portal",
+  "scripts": {
+    "test": "node --test tests/shopping.test.js"
+  }
+}
