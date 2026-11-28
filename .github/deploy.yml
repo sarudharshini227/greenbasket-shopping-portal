@@ -1,0 +1,40 @@
+name: GreenBasket CI/CD
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate required files
+        run: |
+          for f in index.html products.html cart.html style.css script.js; do
+            if [ ! -f "$f" ]; then
+              echo "Missing file: $f"
+              exit 1
+            fi
+          done
+          echo "All required files found"
+
+      - name: Validate JavaScript syntax
+        run: node --check script.js
+
+      - name: Prepare website artifact
+        run: |
+          mkdir dist
+          cp index.html products.html cart.html style.css script.js dist/
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
