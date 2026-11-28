@@ -1,0 +1,1 @@
+console.log("GreenBasket website loaded successfully");
