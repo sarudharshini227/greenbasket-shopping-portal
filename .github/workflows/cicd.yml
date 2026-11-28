@@ -23,7 +23,7 @@ jobs:
 
       - name: Validate required files
         run: |
-          for f in index.html products.html cart.html style.css script.js; do
+          for f in index.html products.html cart.html style.css script.js business-logic.js; do
             if [ ! -f "$f" ]; then
               echo "Missing file: $f"
               exit 1
@@ -32,12 +32,14 @@ jobs:
           echo "All required files found"
 
       - name: Validate JavaScript syntax
-        run: node --check script.js
+        run: |
+          node --check script.js
+          node --check business-logic.js
 
       - name: Prepare website artifact
         run: |
           mkdir dist
-          cp index.html products.html cart.html style.css script.js dist/
+          cp index.html products.html cart.html style.css script.js business-logic.js dist/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

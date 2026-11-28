@@ -20,19 +20,26 @@
 <div class="circle red"></div>
 <h3>Apples</h3>
 <p>Rs. 120 / kg</p>
+<input type="number" id="qty-apples" value="1" min="1">
+<button onclick="addToCart('Apples', 120, 'qty-apples')">Add to Cart</button>
 </div>
 <div class="card">
 <div class="circle yellow"></div>
 <h3>Bananas</h3>
 <p>Rs. 60 / dozen</p>
+<input type="number" id="qty-bananas" value="1" min="1">
+<button onclick="addToCart('Bananas', 60, 'qty-bananas')">Add to Cart</button>
 </div>
 <div class="card">
 <div class="circle orange"></div>
 <h3>Tomatoes</h3>
 <p>Rs. 40 / kg</p>
+<input type="number" id="qty-tomatoes" value="1" min="1">
+<button onclick="addToCart('Tomatoes', 40, 'qty-tomatoes')">Add to Cart</button>
 </div>
 </div>
 </section>
+<script src="business-logic.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
