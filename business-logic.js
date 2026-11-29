@@ -1,4 +1,4 @@
-const DISCOUNT_PERCENT = 20;
+const DISCOUNT_PERCENT = 10;
 const DISCOUNT_LIMIT = 500;
 
 function isValidQuantity(qty) {
