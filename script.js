@@ -24,16 +24,26 @@ function renderCart() {
   if (!body) return;
   const cart = getCart();
   const amounts = cart.map(i => calculateAmount(i.price, i.qty));
+  const subtotal = calculateCartTotal(amounts);
+  const discount = calculateDiscount(subtotal);
+  const finalPayable = calculateFinalPayable(subtotal);
+
   document.getElementById("empty-msg").style.display =
     cart.length === 0 ? "block" : "none";
   document.getElementById("cart-table").style.display =
     cart.length === 0 ? "none" : "table";
+
   body.innerHTML = cart.map((i, n) =>
     "<tr><td>" + i.name + "</td><td>Rs. " + i.price + "</td><td>" +
     i.qty + "</td><td>Rs. " + amounts[n] + "</td></tr>"
   ).join("");
-  document.getElementById("total").textContent =
-    "Total: Rs. " + calculateCartTotal(amounts);
+
+  document.getElementById("subtotal").textContent =
+    "Shopping subtotal: Rs. " + subtotal;
+  document.getElementById("discount").textContent =
+    "Discount: Rs. " + discount;
+  document.getElementById("final").textContent =
+    "Final payable: Rs. " + finalPayable;
 }
 
 renderCart();
